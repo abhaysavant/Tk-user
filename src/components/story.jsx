@@ -18,7 +18,7 @@ export default function WeddingCarousel() {
   const visibleFilms = films.slice(current, current + visible);
 
   return (
-    <div className="wedding-carousel" style={{ background: "#c4b09a", padding: "48px 40px 40px", position: "relative" }}>
+    <div id="wedding-films" className="wedding-carousel" style={{ background: "#c4b09a", padding: "48px 40px 40px", position: "relative" }}>
       <div className="wedding-carousel-header" style={{ marginBottom: 40, textAlign: "center" }}>
         <h1
           className="wedding-carousel-title"

@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react'
-import { Plus, Camera, Sparkles } from 'lucide-react'
+import { ArrowLeft, Plus, Camera, Sparkles } from 'lucide-react'
 import { Button } from './ui/button'
 import { Separator } from './ui/separator'
 import { EventCard } from './event-card'
@@ -22,7 +22,7 @@ function createNewEvent() {
   }
 }
 
-export function PackageBuilder() {
+export function PackageBuilder({ onBack }) {
   const [events, setEvents] = useState([createNewEvent()])
   const [activeEventId, setActiveEventId] = useState(events[0].id)
   const [discountPercent, setDiscountPercent] = useState(0)
@@ -91,6 +91,16 @@ export function PackageBuilder() {
       <header className="border-b bg-card/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="package-builder-container py-3 sm:py-4">
           <div className="flex items-center gap-3">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={onBack}
+              className="shrink-0"
+            >
+              <ArrowLeft className="size-4 mr-2" />
+              Back
+            </Button>
             <div className="size-9 sm:size-10 shrink-0 rounded-full bg-primary flex items-center justify-center">
               {/* <Camera className="size-5 text-primary-foreground" /> */}
             </div>
@@ -210,7 +220,7 @@ export function PackageBuilder() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-muted-foreground">
             <div className="flex items-center gap-2">
               <Sparkles className="size-4 text-primary" />
-              <span>Premium Wedding Photography Services</span>
+              <span> Wedding Photography Services</span>
             </div>
           </div>
         </div>

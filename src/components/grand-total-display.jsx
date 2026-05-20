@@ -1,16 +1,21 @@
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { formatPrice, calculateGrandTotal } from '@/lib/package-data'
+import { calculateAlbumTotal, getAlbumLineItems } from '@/components/album-section'
 import { Check, Mail, Phone, User } from 'lucide-react'
 
 export function GrandTotalDisplay({
   events,
   services,
+  albumSelection,
   customerDetails,
   onConfirm,
   onBack,
 }) {
-  const grandTotal = calculateGrandTotal(events, services)
+  const packageTotal = calculateGrandTotal(events, services)
+  const albumTotal = calculateAlbumTotal(albumSelection)
+  const grandTotal = packageTotal + albumTotal
+  const albumLineItems = getAlbumLineItems(albumSelection)
   const eventsWithServices = events.filter((e) => e.selectedServices.length > 0)
 
   return (
@@ -68,8 +73,41 @@ export function GrandTotalDisplay({
 
       <Separator />
 
+      {/* Album Summary */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <h4 className="font-semibold text-foreground">Album Add-ons</h4>
+          <span className="text-sm font-semibold text-primary">{formatPrice(albumTotal)}</span>
+        </div>
+        {albumLineItems.length > 0 ? (
+          <div className="space-y-1">
+            {albumLineItems.map((item) => (
+              <div
+                key={item.id}
+                className="flex items-center justify-between gap-3 text-sm text-muted-foreground"
+              >
+                <span className="min-w-0 break-words">{item.name}</span>
+                <span className="shrink-0">{formatPrice(item.price)}</span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-sm text-muted-foreground">No album add-ons selected</p>
+        )}
+      </div>
+
+      <Separator />
+
       {/* Grand Total */}
       <div className="bg-primary/5 p-4 rounded-lg space-y-2">
+        <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
+          <span>Services Total</span>
+          <span>{formatPrice(packageTotal)}</span>
+        </div>
+        <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
+          <span>Album Total</span>
+          <span>{formatPrice(albumTotal)}</span>
+        </div>
         <div className="flex flex-col gap-1 text-lg sm:flex-row sm:items-center sm:justify-between">
           <span className="font-semibold text-foreground">Grand Total</span>
           <span className="text-2xl font-bold text-primary">

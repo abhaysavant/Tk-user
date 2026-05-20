@@ -10,7 +10,7 @@ const contactItems = [
 ];
 
 const socialLinks = [
-  { icon: Camera, label: "Gallery" },
+  { icon: Camera, label: "Gallery" },                           
   { icon: Share2, label: "Share" },
   { icon: Video, label: "Films" },
 ];
