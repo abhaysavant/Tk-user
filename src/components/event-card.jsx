@@ -15,16 +15,16 @@ export function EventCard({ event, onUpdate, onRemove, showRemove }) {
         <Button
           variant="ghost"
           size="icon"
-          className="absolute top-3 right-3 text-muted-foreground hover:text-destructive"
+          className="absolute right-4 top-4 text-muted-foreground hover:text-destructive"
           onClick={onRemove}
         >
           <X className="size-4" />
         </Button>
       )}
-      <CardContent className="pt-6">
-        <div className="grid gap-4">
+      <CardContent className="px-5 py-5 sm:px-6 sm:py-6">
+        <div className="grid gap-6">
           {/* Event Name */}
-          <div className="space-y-2">
+          <div className="space-y-3">
             <label className="text-sm font-medium text-foreground">Event Name</label>
             <div className="relative">
               <Input
@@ -40,7 +40,7 @@ export function EventCard({ event, onUpdate, onRemove, showRemove }) {
                 ))}
               </datalist>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2.5 pt-1">
               {EVENT_SUGGESTIONS.slice(0, 4).map((suggestion) => (
                 <button
                   key={suggestion}
@@ -60,9 +60,9 @@ export function EventCard({ event, onUpdate, onRemove, showRemove }) {
           </div>
 
           {/* Date & Time Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
             {/* Date Picker */}
-            <div className="space-y-2">
+            <div className="space-y-3">
               <label className="text-sm font-medium text-foreground">Date</label>
               <Popover>
                 <PopoverTrigger asChild>
@@ -86,7 +86,7 @@ export function EventCard({ event, onUpdate, onRemove, showRemove }) {
             </div>
 
             {/* Time Picker */}
-            <div className="space-y-2">
+            <div className="space-y-3">
               <label className="text-sm font-medium text-foreground">Time (Optional)</label>
               <div className="relative">
                 <Clock className="absolute left-3 top-1/2 transform -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />

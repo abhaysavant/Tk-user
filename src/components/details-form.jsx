@@ -23,7 +23,7 @@ export function DetailsForm({ onSubmit, onBack }) {
     }
     if (!phone.trim()) {
       newErrors.phone = 'Phone is required'
-    } else if (!/^[0-9\s\-\+\(\)]+$/.test(phone)) {
+    } else if (!/^[-0-9\s+()]+$/.test(phone)) {
       newErrors.phone = 'Please enter a valid phone number'
     }
 
@@ -39,19 +39,10 @@ export function DetailsForm({ onSubmit, onBack }) {
   }
 
   return (
-    <div className="space-y-6 py-4">
-      <div>
-        <h3 className="text-lg font-semibold text-foreground mb-2">
-          Contact Information
-        </h3>
-        <p className="text-sm text-muted-foreground">
-          Please provide your details so we can confirm your booking
-        </p>
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-4">
+    <div className="pb-1 pt-1">
+      <form onSubmit={handleSubmit} className="space-y-6">
         {/* Name Field */}
-        <div className="space-y-2">
+        <div className="space-y-3 rounded-lg border border-border/70 bg-muted/20 p-4">
           <label className="text-sm font-medium flex items-center gap-2 text-foreground">
             <User className="size-4 text-primary" />
             Full Name
@@ -64,13 +55,13 @@ export function DetailsForm({ onSubmit, onBack }) {
               setName(e.target.value)
               if (errors.name) setErrors({ ...errors, name: '' })
             }}
-            className="bg-background"
+            className="h-11 bg-background px-4"
           />
-          {errors.name && <p className="text-xs text-red-600">{errors.name}</p>}
+          {errors.name && <p className="pt-1 text-xs text-red-600">{errors.name}</p>}
         </div>
 
         {/* Email Field */}
-        <div className="space-y-2">
+        <div className="space-y-3 rounded-lg border border-border/70 bg-muted/20 p-4">
           <label className="text-sm font-medium flex items-center gap-2 text-foreground">
             <Mail className="size-4 text-primary" />
             Email Address
@@ -83,13 +74,13 @@ export function DetailsForm({ onSubmit, onBack }) {
               setEmail(e.target.value)
               if (errors.email) setErrors({ ...errors, email: '' })
             }}
-            className="bg-background"
+            className="h-11 bg-background px-4"
           />
-          {errors.email && <p className="text-xs text-red-600">{errors.email}</p>}
+          {errors.email && <p className="pt-1 text-xs text-red-600">{errors.email}</p>}
         </div>
 
         {/* Phone Field */}
-        <div className="space-y-2">
+        <div className="space-y-3 rounded-lg border border-border/70 bg-muted/20 p-4">
           <label className="text-sm font-medium flex items-center gap-2 text-foreground">
             <Phone className="size-4 text-primary" />
             Phone Number
@@ -102,15 +93,15 @@ export function DetailsForm({ onSubmit, onBack }) {
               setPhone(e.target.value)
               if (errors.phone) setErrors({ ...errors, phone: '' })
             }}
-            className="bg-background"
+            className="h-11 bg-background px-4"
           />
-          {errors.phone && <p className="text-xs text-red-600">{errors.phone}</p>}
+          {errors.phone && <p className="pt-1 text-xs text-red-600">{errors.phone}</p>}
         </div>
 
-        <Separator className="my-4" />
+        <Separator className="my-7" />
 
         {/* Buttons */}
-        <div className="flex flex-col-reverse gap-3 justify-end sm:flex-row">
+        <div className="flex flex-col-reverse justify-end gap-3 pt-2 sm:flex-row">
           <Button type="button" variant="outline" onClick={onBack} className="w-full sm:w-auto">
             Back
           </Button>

@@ -28,7 +28,7 @@ const Header = ({ alwaysDark = false, onNavigate }) => {
         <a href="#wedding-stories" onClick={() => handleNavigate('wedding-stories')}>Wedding Stories</a>
         <a href="#wedding-films" onClick={() => handleNavigate('wedding-films')}>Wedding Films-shoot</a>
         <a href="#about" onClick={() => handleNavigate('about')}>About</a>
-        <a href="#contact" onClick={() => handleNavigate('contact')}>Contact</a>
+        <a href="#contact" onClick={() => handleNavigate('contact')}>Contact Us</a>
       </nav>
 
       <button

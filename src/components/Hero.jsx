@@ -1,33 +1,6 @@
-// const Hero = () => {
-//   return (
-//     <section id="home" className="hero">
-//       <video 
-//         autoPlay 
-//         loop 
-//         muted 
-//         playsInline 
-//         className="hero-video"
-//       >
-//         <source src="/tk-video.mp4" type="video/mp4" />
-//         Your browser does not support the video tag.
-//       </video>
-//       <div className="hero-overlay"></div>
-      
-//       <div className="hero-content">
-//         <span className="hero-subtitle">Stories of Love & Joy</span>
-//         <h1 className="heading-lg hero-title">TK Moments</h1>
-//         <p style={{ marginBottom: '2rem', fontSize: '1.2rem', fontWeight: 300 }}>
-//           Best Wedding Photographers in Mumbai, India
-//         </p>
-//         <a href="#contact" className="btn btn-outline btn-light">Get in Touch</a>
-//       </div>
-//     </section>
-//   );
-// };
 
-// export default Hero;
 
-const Hero = () => {
+const Hero = ({ onBuildPackage }) => {
   return (
     <section id="home" className="relative min-h-[100svh] w-full overflow-hidden">
       
@@ -46,9 +19,9 @@ const Hero = () => {
       <div className="absolute inset-0 bg-black/40"></div>
 
       {/* Content */}
-      <div className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-4 pt-20 text-center text-white">
+      <div className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-4 pt-20 text-center text-white sm:items-start sm:px-10 sm:text-left lg:px-20 xl:px-28">
         
-        <h1 className="mb-4 max-w-full text-4xl font-light tracking-wide sm:text-5xl md:text-7xl">
+        <h1 className="mb-4 max-w-full font-['Birthstone',cursive] text-5xl font-normal tracking-normal text-[#fff7e8] sm:text-7xl md:text-8xl">
           TK Moments
         </h1>
 
@@ -56,12 +29,22 @@ const Hero = () => {
           Stories of Love & Joy of Weddings
         </p>
 
-        <a
-          href="#contact"
-          className="border border-white px-6 py-3 text-sm tracking-wide hover:bg-white hover:text-black transition"
-        >
-          Get in Touch
-        </a>
+        <div className="flex flex-col items-center gap-3 sm:items-start">
+          <a
+            href="#contact"
+            className="inline-flex w-56 justify-center rounded-full border border-white px-6 py-3 text-sm tracking-wide transition hover:bg-white hover:text-black"
+          >
+            Get in Touch
+          </a>
+
+          <button
+            type="button"
+            onClick={onBuildPackage}
+            className="inline-flex w-56 justify-center rounded-full border border-white bg-white px-6 py-3 text-sm font-semibold tracking-wide text-black transition hover:bg-transparent hover:text-white"
+          >
+            Build Your Package
+          </button>
+        </div>
       </div>
     </section>
   );

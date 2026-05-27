@@ -166,8 +166,8 @@ export function PackageBuilder({ onBack }) {
             <Separator />
 
             {/* Section 2: Service Selection */}
-            <section>
-              <div className="mb-4 sm:mb-6">
+            <section className="rounded-xl border bg-card p-4 shadow-sm sm:p-5 lg:p-6">
+              <div className="mb-5 sm:mb-6">
                 <h2 className="text-base sm:text-lg font-semibold text-foreground flex items-center gap-2">
                   <span className="size-7 shrink-0 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold">
                     2

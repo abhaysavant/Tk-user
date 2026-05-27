@@ -4,7 +4,7 @@ import React from "react";
 
 const Packageposter = ({ onBuildPackage }) => {
   return (
-    <section className="relative min-h-[100svh] w-full overflow-hidden">
+    <section id="packages" className="relative min-h-[100svh] w-full overflow-hidden">
       
       {/* Background Poster */}
       <img
